@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Truth or Dare 🔥</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(135deg, #12001f, #32004d, #09001a);
+
+            color: white;
+        }
+
+        .game {
+            width: 90%;
+            max-width: 450px;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.12);
+
+            border-radius: 25px;
+
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+
+            backdrop-filter: blur(12px);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #ddd;
+            margin-bottom: 25px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            font-size: 16px;
+
+            outline: none;
+
+            margin-bottom: 15px;
+
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 100px;
+
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+
+            gap: 15px;
+        }
+
+        button {
+            flex: 1;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+        }
+
+        .truth {
+            background: #00b894;
+        }
+
+        .dare {
+            background: #e84393;
+        }
+
+        .submit {
+            width: 100%;
+
+            margin-top: 10px;
+
+            background: #6c5ce7;
+        }
+
+        #result {
+            display: none;
+
+            margin-top: 25px;
+
+            padding: 20px;
+
+            background: rgba(0, 0, 0, 0.3);
+
+            border-radius: 15px;
+        }
+
+        #type {
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+        #question {
+            margin-top: 12px;
+
+            font-size: 18px;
+
+            line-height: 1.5;
+        }
+
+        #answerBox {
+            display: none;
+
+            margin-top: 15px;
+        }
+
+        .note {
+            color: #bbb;
+
+            font-size: 13px;
+
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="game">
+
+        <h1>🔥 Truth or Dare 🔥</h1>
+
+        <div class="subtitle">
+            Class Edition 😈
+        </div>
+
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your name..."
+        >
+
+
+        <div class="buttons">
+
+            <button
+                class="truth"
+                onclick="play('truth')"
+            >
+                TRUTH 😈
+            </button>
+
+
+            <button
+                class="dare"
+                onclick="play('dare')"
+            >
+                DARE 🔥
+            </button>
+
+        </div>
+
+
+        <div id="result">
+
+            <div id="type"></div>
+
+            <div id="question"></div>
+
+
+            <div id="answerBox">
+
+                <form action="/submit" method="POST">
+
+                    <input
+                        type="hidden"
+                        name="name"
+                        id="hiddenName"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="game_type"
+                        id="hiddenType"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="question"
+                        id="hiddenQuestion"
+                    >
+
+
+                    <textarea
+                        name="answer"
+                        placeholder="Write your answer here..."
+                        required
+                    ></textarea>
+
+
+                    <button
+                        type="submit"
+                        class="submit"
+                    >
+                        SUBMIT ANSWER 📤
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <div class="note">
+            Be honest... or be funny 😂
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const truths = [
+
+            "আমাদের class-এর মধ্যে কাকে তোমার সবচেয়ে ভালো লাগে? 👀",
+
+            "তোমার secret crush কে? 😏",
+
+            "কোন বন্ধুর সাথে সবচেয়ে বেশি কথা বলো?",
+
+            "কখনো class-এ কারো ওপর secretly jealous হয়েছ?",
+
+            "তোমার সবচেয়ে embarrassing moment কোনটা?",
+
+            "কাকে প্রথম দেখায় তোমার ভালো লেগেছিল?",
+
+            "আমাদের class-এর কার সাথে date-এ যেতে চাইবে? 👀",
+
+            "কাউকে না জানিয়ে কখনো কারো profile stalk করেছ?",
+
+            "তোমার সবচেয়ে বড় secret কী?",
+
+            "কোন বন্ধুকে সবচেয়ে বেশি trust করো?"
+        ];
+
+
+        const dares = [
+
+            "তোমার সবচেয়ে কাছের বন্ধুকে গিয়ে বলো: 'তুই অনেক special!' 😂",
+
+            "Group-এ শুধু ৫টা random emoji পাঠাও। 😂",
+
+            "৩০ সেকেন্ড robot-এর মতো কথা বলো। 🤖",
+
+            "একজন বন্ধুকে funny একটা nickname দাও। 😂",
+
+            "তোমার favourite song-এর এক লাইন গেয়ে শোনাও। 🎤",
+
+            "এক মিনিট শুধু ইংরেজিতে কথা বলো। 🇬🇧",
+
+            "তোমার best friend-কে একটা funny voice message পাঠাও। 😂",
+
+            "একটা funny selfie তুলে দেখাও। 📸",
+
+            "পরের ২ মিনিট সবাইকে 'Sir/Madam' বলে ডাকো। 😂",
+
+            "নিজের সম্পর্কে একটা funny confession করো। 😈"
+        ];
+
+
+        function play(type) {
+
+            const name =
+                document.getElementById("name").value.trim();
+
+
+            if (name === "") {
+
+                alert("আগে তোমার নামটা লিখো! 😄");
+
+                return;
+            }
+
+
+            let list;
+
+
+            if (type === "truth") {
+
+                list = truths;
+
+            } else {
+
+                list = dares;
+
+            }
+
+
+            const randomIndex =
+                Math.floor(Math.random() * list.length);
+
+
+            const question =
+                list[randomIndex];
+
+
+            document.getElementById("result")
+                .style.display = "block";
+
+
+            if (type === "truth") {
+
+                document.getElementById("type")
+                    .innerText = "😈 " + name + " — TRUTH";
+
+            } else {
+
+                document.getElementById("type")
+                    .innerText = "🔥 " + name + " — DARE";
+            }
+
+
+            document.getElementById("question")
+                .innerText = question;
+
+
+            document.getElementById("answerBox")
+                .style.display = "block";
+
+
+            document.getElementById("hiddenName")
+                .value = name;
+
+
+            document.getElementById("hiddenType")
+                .value = type;
+
+
+            document.getElementById("hiddenQuestion")
+                .value = question;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

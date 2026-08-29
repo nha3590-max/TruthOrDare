@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin Login 🔐</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #09001a,
+                    #240046
+                );
+
+            color: white;
+        }
+
+        .box {
+
+            width: 90%;
+            max-width: 350px;
+
+            padding: 35px;
+
+            text-align: center;
+
+            background:
+                rgba(255,255,255,0.1);
+
+            border-radius: 20px;
+
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin: 15px 0;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #6c5ce7;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+        .error {
+
+            color: #ff7675;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="box">
+
+        <h1>🔐 Secret Panel</h1>
+
+        <p>Admin access only 👀</p>
+
+
+        {% if error %}
+
+            <p class="error">
+                {{ error }}
+            </p>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter admin password"
+                required
+            >
+
+            <button type="submit">
+                LOGIN 🔓
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
